@@ -1,0 +1,3 @@
+CG_KEY=your-coingecko-api-key
+# devnet-only bot keypair as a JSON array of 64 numbers (solana-keygen format). Fund it at https://faucet.solana.com
+BOT_SECRET=[0,0,0]

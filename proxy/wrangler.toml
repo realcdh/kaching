@@ -1,0 +1,9 @@
+name = "kaching-proxy"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# "pro" -> pro-api.coingecko.com with x-cg-pro-api-key (hackathon Analyst key)
+# "demo" -> api.coingecko.com with x-cg-demo-api-key
+CG_PLAN = "pro"
+# Secrets (never in git): `wrangler secret put CG_KEY` 

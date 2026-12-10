@@ -1,0 +1,50 @@
+[
+ {
+  "label": "real USDC",
+  "symbol": "USDC",
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "signature": "2bEg4H1pVtvBeWxgLS15S8mLPmcS6d7tdWMWem9B3Ko6KCQcZDzV86eKeEwg2tQAjfFVKmSdNeHNRhiA4meWu17P",
+  "receiver": "Aaeue32rHHHBugHWEA1xYxDkVifNtfaR1g5YQh6dHAZj",
+  "amount_ui": 0.25734
+ },
+ {
+  "label": "real SKR",
+  "symbol": "SKR",
+  "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+  "signature": "2bSqe2QV1rSxjaDoCsyUyragK8A1uNHUAirT8DFFFZVq671g5H1H712YB2SYDKtgp3Z8D8mAGApsue5dAV3bg8mc",
+  "receiver": "4HQy82s9CHTv1GsYKnANHMiHfhcqesYkK6sB3RDSYyqw",
+  "amount_ui": 6.0
+ },
+ {
+  "label": "lookalike SOL",
+  "symbol": "SOL",
+  "mint": "5vhw96LZoKA4K8kbBkTJXBYvJSN1RWJzJgJbYEorBChv",
+  "signature": "3KScRhh4G6Cg1V1AuowQcheTH7csfU7NBUZvkjvqZjQQnSv6wLgYiBrLRgdinBNBzP9HPukzJkMax9WbsVWLe9g1",
+  "receiver": "7DYVdkbhQ5ZgeJNhVBBDnvhbfoJeGrF46EGeDaohT6Hu",
+  "amount_ui": 302.373023
+ },
+ {
+  "label": "lookalike SKR",
+  "symbol": "SKR",
+  "mint": "2ar83cybCAUs3cR5KyLgECkzDvaqocYzvfftTzicnb6V",
+  "signature": "4vPnzaxx8rXHTwy2BrfvPBTCN9zh8xPb268NjQ1L4CEXkfrLQL9kWJhJny75ufbMBbDJsGB72XAV9EHHcCKfdWQy",
+  "receiver": "447NdMGe6UnPpfE12NFpa7tUyxUhaX8FWA2eQnoquxdt",
+  "amount_ui": 389.226101
+ },
+ {
+  "label": "lookalike WIF",
+  "symbol": "WIF",
+  "mint": "21AErpiB8uSb94oQKRcwuHqyHF93njAxBSbdUrpupump",
+  "signature": "9AHLWqe9i2UQiZpGH43oneggswk16cFefs4nDqJM8B3nWorw1ipkEXvazao7XG6daLgriTXfLy5bmVY3vcFB7on",
+  "receiver": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+  "amount_ui": 63328.098464
+ },
+ {
+  "label": "lookalike BONK",
+  "symbol": "BONK",
+  "mint": "SnsJYYnDSQNG4ECzjeAG43NXLAUfGdFXNzXyMKC4ta2",
+  "signature": "4fFVAabKtr1hsZPCQqB158SmCz6r4CGTANHhxajay8uwMVTQD295zDGMhMi3QGYu2fJe3ezC8cS6Skr6avtZa7G4",
+  "receiver": "EvLbXt7iNxeQwSMiP5zrbhNCsuXECzsYuFHiuQywenzW",
+  "amount_ui": 790123003.354872
+ }
+]
