@@ -14,7 +14,8 @@ import { formatFiat } from './util/verdict'
 const FIATS = ['usd', 'krw', 'eur', 'jpy', 'inr', 'php', 'ngn', 'vnd', 'idr', 'brl']
 
 export function KachingFeatureLedger() {
-  const receipts = useStore($receipts)
+  // Replayed examples are someone else's mainnet transfers: never count them as takings.
+  const receipts = useStore($receipts).filter((r) => !r.network.includes('replay'))
   const settings = useStore($settings)
   const [now, setNow] = useState<Record<string, number>>({})
   const [busy, setBusy] = useState(false)
@@ -46,7 +47,8 @@ export function KachingFeatureLedger() {
         <Card.Body className="gap-2">
           <Card.Title className="text-xl font-bold">Takings</Card.Title>
           <Text className="text-neutral-700 dark:text-neutral-200">
-            {receipts.length} payments · paper {formatFiat(totalPaper, 'usd')} · sellable when received {formatFiat(totalSell, 'usd')}
+            {receipts.length} payments · paper {formatFiat(totalPaper, 'usd')} · sellable when received{' '}
+            {formatFiat(totalSell, 'usd')}
           </Text>
           {nowTotal != null ? (
             <Text className="text-lg font-bold text-neutral-900 dark:text-white" testID="now-total">
@@ -55,7 +57,12 @@ export function KachingFeatureLedger() {
           ) : null}
           {err ? <Text className="text-xs text-red-500">{err}</Text> : null}
           <View className="flex-row gap-2">
-            <Button className="flex-1" isDisabled={busy || !receipts.length} onPress={() => void reprice()} variant="outline">
+            <Button
+              className="flex-1"
+              isDisabled={busy || !receipts.length}
+              onPress={() => void reprice()}
+              variant="outline"
+            >
               {busy ? 'Checking Coingecko…' : 'What is it worth now?'}
             </Button>
             <Button isDisabled={!receipts.length} onPress={clearReceipts} variant="ghost">
@@ -71,14 +78,18 @@ export function KachingFeatureLedger() {
                 onPress={() => $settings.set({ ...settings, fiat: f })}
                 testID={`fiat-${f}`}
               >
-                <Text className={f === settings.fiat ? 'text-white' : 'text-neutral-800 dark:text-neutral-200'}>{f.toUpperCase()}</Text>
+                <Text className={f === settings.fiat ? 'text-white' : 'text-neutral-800 dark:text-neutral-200'}>
+                  {f.toUpperCase()}
+                </Text>
               </Pressable>
             ))}
             <Pressable
               className={`rounded-full px-3 py-1 ${settings.voice ? 'bg-green-600' : 'bg-neutral-200 dark:bg-neutral-800'}`}
               onPress={() => $settings.set({ ...settings, voice: !settings.voice })}
             >
-              <Text className={settings.voice ? 'text-white' : 'text-neutral-800 dark:text-neutral-200'}>Voice {settings.voice ? 'on' : 'off'}</Text>
+              <Text className={settings.voice ? 'text-white' : 'text-neutral-800 dark:text-neutral-200'}>
+                Voice {settings.voice ? 'on' : 'off'}
+              </Text>
             </Pressable>
           </View>
         </Card.Body>
@@ -88,8 +99,14 @@ export function KachingFeatureLedger() {
         return open === key ? (
           <KachingVerdictCard fiat={settings.fiat} key={key} onDismiss={() => setOpen(null)} receipt={r} />
         ) : (
-          <Pressable className="flex-row items-center gap-3 rounded-xl border border-neutral-200 p-3 dark:border-neutral-800" key={key} onPress={() => setOpen(key)}>
-            <View className={`h-3 w-3 rounded-full ${r.verdict.kind === 'genuine' ? 'bg-green-600' : r.verdict.kind === 'discount' ? 'bg-amber-600' : 'bg-red-600'}`} />
+          <Pressable
+            className="flex-row items-center gap-3 rounded-xl border border-neutral-200 p-3 dark:border-neutral-800"
+            key={key}
+            onPress={() => setOpen(key)}
+          >
+            <View
+              className={`h-3 w-3 rounded-full ${r.verdict.kind === 'genuine' ? 'bg-green-600' : r.verdict.kind === 'discount' ? 'bg-amber-600' : 'bg-red-600'}`}
+            />
             <View className="flex-1">
               <Text className="font-semibold text-neutral-900 dark:text-white">{r.verdict.headline}</Text>
               <Text className="text-xs text-neutral-500">

@@ -27,15 +27,16 @@ Demo video: see the submission (YouTube link in the Superteam Earn entry).
 On 10 Dec 2026 we pulled every Solana pool Coingecko lists under ten symbols people treat as money (USDC, USDT, SOL,
 SKR, JUP, BONK, WIF, PYTH, RAY, JTO), three result pages each. Of the 59 distinct tokens behind those pools, **50 were
 not the real coin**. A seller who trusts the symbol accepts all 50. One rule on Coingecko's `coingecko_coin_id` field
-rejects all 50 and keeps all 9 real ones. The fakes are thinly held (median 18.5 holders against 824,806 for the real
+rejects all 50 and keeps all 9 real ones. The fakes are thinly held (median 18.5 holders among the 38 fakes with holder data, against 824,806 for the real
 coins), but they still carry prices and pools: one fake "SOL" showed $2.19 billion of pool liquidity with 51 holders.
 
-Real tokens can also be worth less than they look. Across 40 of those pools, selling $100 into the deepest pool keeps
-a median 97.6 %, and a quarter of pools lose more than 10 %. Ka-Ching says the number you'd actually get.
+Tokens can also be worth less than they look. Across 40 new and trending Solana pools, selling $100 into the pool
+keeps a median 97.6 %, and a quarter of pools lose more than 10 %. Ka-Ching says the number you'd actually get.
 
 Fakes do get sent. In a sample of recent mainnet transactions (3 to 10 Dec 2026) we found 19 in which an account
-received a lookalike (6 fake WIF, 6 fake SOL, 3 fake SKR, 3 fake RAY, 1 fake BONK); four of
-them ship inside the app as replayable examples, next to two real payments.
+received a lookalike. In 11 the receiver was the fake token's own pool (a sale); in the other 8 it was an ordinary
+account (3 fake WIF, 2 fake SOL, 1 fake SKR, 1 fake RAY, 1 fake BONK). Four of those 8 ship inside the app as
+replayable examples, next to two real payments.
 
 Solana Pay already checks that a payment made through its own QR used the requested mint and amount, and wallets flag
 unverified tokens to the person holding them. What is left is the seller's side at the till: transfers sent straight
@@ -53,8 +54,8 @@ Scripts and raw results: [`research/`](research/) (`python3 research/01_lookalik
 | Connect, then sign in once to open the counter | Mobile Wallet Adapter `authorize` + Sign In With Solana |
 | Type an amount in KRW / USD / EUR / INR / … and show the QR | Coingecko `/exchange_rates` + `/simple/price` → Solana Pay transfer request |
 | A payment lands: voice, haptics, full-screen verdict | RPC `getSignaturesForAddress` / `getTransaction` → Coingecko token info + pools → verdict |
-| Wrong token or wrong amount: **Send it back** | System transfer (SOL) or `transferChecked` (SPL Token / Token-2022), signed through MWA |
-| Takings: what today's receipts are worth now | Re-prices every receipt with Coingecko |
+| Seller taps **Send it back** (wrong token, wrong amount) | System transfer (SOL) or `transferChecked` (SPL Token / Token-2022), signed through MWA |
+| Takings: what the counter's receipts are worth now (replays excluded) | Re-prices every receipt with Coingecko |
 | Watch any address, read-only | Same pipeline, no wallet, nothing moves |
 | Six real mainnet payments to replay | Recorded mainnet transfers (real USDC and SKR, fake SOL / SKR / WIF / BONK) judged live |
 
@@ -63,7 +64,7 @@ Scripts and raw results: [`research/`](research/) (`python3 research/01_lookalik
 | Verdict | When | Spoken |
 |---|---|---|
 | PAID (green) | Native SOL, or a coin Coingecko lists whose deepest pool returns ≥ 97 % | "18 dollars received in USDC." |
-| PAPER VALUE ONLY (amber) | Selling now would lose more than 3 % | "Received TWO. Worth about 2,958 dollars if sold now." |
+| PAPER VALUE ONLY (amber) | Selling now would lose more than 3 %, or the token is not listed as a Coingecko coin | "Received TWO. Worth about 2,958 dollars if sold now." |
 | FAKE TOKEN (red) | Symbol of a major coin, but Coingecko does not link this mint to that coin | "Warning. This is not real SOL. Do not hand over the goods." |
 | NO MARKET (red) | Coingecko has no record of the mint | "Careful. Coingecko has no market for this token. Count it as zero." |
 | NEARLY WORTHLESS (red) | Selling returns under 5 %, or the pool claims millions behind a token almost nobody holds | "Careful. … worth almost nothing if you sell it." |
@@ -95,8 +96,8 @@ worthless; a fake WIF listed under another Coingecko coin passing as real).
 - **Onchain data**: receipts are read from RPC balance tables, so SOL, SPL and Token-2022 transfers are all seen.
 - **Seeker**: shows the owner's `.skr` name and a "Seeker verified" badge when the wallet holds the Seeker Genesis
   Token (`@solana-mobile/skr-domain`, `@solana-mobile/skr-genesis-token`).
-- **SKR**: SKR is accepted like any listed coin, and a fake SKR gets the red verdict (both are among the replay examples).
-- **dApp Store**: the release APK is built for it; the listing goes through the Solana Mobile publisher portal.
+- **SKR**: a real SKR payment is valued like any listed coin and a fake SKR gets the red verdict (both are replay
+  examples). On a mainnet counter the QR can also ask for SKR.
 - Scaffolded with `npx solana-mobile@latest create` (template `expo-kit-wallet`).
 
 ## Run it
@@ -112,9 +113,10 @@ npx expo prebuild -p android && cd android && ./gradlew assembleRelease
 
 Install the [Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases) (`fakewallet-v1-release.apk`).
 
-**Devnet.** Connect, sign in, type an amount, show the QR. Set `EXPO_PUBLIC_DEMO_CUSTOMER_SECRET` to a throwaway devnet
-keypair funded at [faucet.solana.com](https://faucet.solana.com) and a **Test customer** button pays you; the
-counter speaks and **Send it back** refunds through your wallet.
+**Devnet.** Connect, sign in, type an amount, show the QR, and send devnet SOL to the counter from any wallet: the
+counter speaks and **Send it back** refunds through your wallet. For a one-tap **Test customer** button, build from
+source with `EXPO_PUBLIC_DEMO_CUSTOMER_SECRET` set to a throwaway devnet keypair funded at
+[faucet.solana.com](https://faucet.solana.com).
 
 **Local mainnet fork (no faucet needed).** [Surfpool](https://github.com/solana-foundation/surfpool) forks mainnet on
 your machine, so real mainnet mints exist with nothing of value at stake:
@@ -124,11 +126,10 @@ surfpool start --network mainnet --no-tui --airdrop <test-customer-address>
 adb reverse tcp:8899 tcp:8899      # emulator → host
 ```
 
-Pick **Localnet** from the network menu (top right). The test customer can now pay in real USDC, a real fake-"SOL" token, or 3.5 million TWO, a listed coin whose deepest pool is thin (minted
+Build with a test-customer key in `.env`, then pick **Localnet** from the network menu (top right). The test customer can now pay in real USDC, a real fake-"SOL" token, or 3.5 million TWO, a listed coin whose deepest pool is thin (minted
 to it with Surfpool's `surfnet_setTokenAccount`), and you hear the three verdicts.
 
-The test-customer key is not an API key: it is a public, devnet/localnet-only demo wallet. The app refuses to use it
-on mainnet or testnet.
+The release APK ships without a test-customer key. The app refuses to use one on mainnet or testnet.
 
 ### Proxy
 
@@ -144,7 +145,8 @@ npx wrangler deploy                 # then set EXPO_PUBLIC_KACHING_API to the wo
   pools can do better or worse.
 - Coingecko has no data for devnet mints, so on devnet only SOL gets a full verdict; token verdicts run on mainnet
   mints (local fork, watch mode, recorded examples).
-- Public keyless Coingecko endpoints allow about 30 calls a minute; the proxy with a key removes that ceiling.
+- Public keyless endpoints are rate-limited (GeckoTerminal's public API: 30 calls a minute); the proxy with a key
+  removes that ceiling.
 
 Built with AI coding assistance (Claude Code) on top of the official template.
 

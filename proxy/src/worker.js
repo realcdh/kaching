@@ -26,11 +26,18 @@ async function coingecko(request, env, url) {
   return out
 }
 
+const ALLOWED = [
+  /^\/api\/v3\/simple\/price$/,
+  /^\/api\/v3\/exchange_rates$/,
+  /^\/api\/v3\/onchain\/networks\/solana\/tokens\/[1-9A-HJ-NP-Za-km-z]{32,44}\/(info|pools)$/,
+]
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     try {
-      if (url.pathname.startsWith('/api/v3/')) return await coingecko(request, env, url)
+      // Only the four endpoints the app uses, so nobody can spend the key on anything else.
+      if (ALLOWED.some((re) => re.test(url.pathname))) return await coingecko(request, env, url)
       if (url.pathname === '/health') return json({ coingecko: env.CG_KEY ? (env.CG_PLAN ?? 'pro') : 'no key' })
       return json({ error: 'not found' }, 404)
     } catch (e) {

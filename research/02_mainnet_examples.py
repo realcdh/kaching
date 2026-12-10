@@ -66,9 +66,8 @@ def main():
             tx = rpc("getTransaction", [s["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0, "commitment": "confirmed"}])
             if not tx or not tx.get("meta") or tx["meta"].get("err"):
                 continue
-            # skip program-owned pool vaults: prefer receipts whose owner is not a program-derived pool authority — keep all, label later
             n_mint = sum(1 for b in tx["meta"].get("postTokenBalances") or [] if b["mint"] == t["mint"])
-            if n_mint > 2:  # keep plain wallet-to-wallet transfers, skip swaps through pool vaults
+            if n_mint > 2:  # skip multi-hop routes; a direct sale into the token's own pool still passes (README counts those apart)
                 continue
             for rc in receipts_in(tx, t["mint"]):
                 found.append({**t, "signature": s["signature"], "receiver": rc["owner"], "amount_ui": rc["raw"] / 10 ** rc["decimals"],

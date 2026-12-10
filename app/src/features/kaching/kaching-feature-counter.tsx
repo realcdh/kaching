@@ -7,6 +7,7 @@ import { Button } from 'heroui-native/button'
 import { Card } from 'heroui-native/card'
 import { Input } from 'heroui-native/input'
 import { useEffect, useMemo, useState } from 'react'
+import { announce } from './util/announce'
 import { Modal, Pressable, ScrollView, Share, Text, View } from 'react-native'
 import QRCode from 'react-native-qrcode-svg'
 
@@ -104,7 +105,10 @@ export function KachingFeatureCounter() {
         // already judged before: show the stored receipt again
         const { $receipts } = await import('./data-access/store')
         const old = $receipts.get().find((r) => r.signature === ex.signature && r.address === ex.receiver)
-        if (old) setReplay(old)
+        if (old) {
+          setReplay(old)
+          void announce(old.verdict, settings.voice)
+        }
       } else setReplay(got[got.length - 1])
     } catch (e) {
       setNote(formatError(e))
