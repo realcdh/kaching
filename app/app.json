@@ -11,7 +11,8 @@
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "package": "com.realcdh.kaching",
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 2
     },
     "experiments": {
       "reactCompiler": true,
@@ -54,6 +55,6 @@
       "favicon": "./assets/images/favicon.png",
       "output": "static"
     },
-    "version": "1.0.0"
+    "version": "1.0.1"
   }
 }

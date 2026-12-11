@@ -15,7 +15,7 @@ Demo video: see the submission (YouTube link in the Superteam Earn entry).
 
 ### Judge quick path (APK only, no funds, about 2 minutes)
 
-1. Install `kaching-v1.0.0.apk` from the Release on a Seeker or any Android phone with a wallet (on an emulator, the
+1. Install `kaching-v1.0.1.apk` from the [latest Release](https://github.com/realcdh/kaching/releases/latest) on a Seeker or any Android phone with a wallet (on an emulator, the
    [Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases)). It opens on Devnet.
 2. **Connect wallet**, then **Sign in … and open**. The counter starts listening; type `18` and tap **QR** to see the
    Solana Pay request priced by Coingecko.

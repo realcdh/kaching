@@ -17,7 +17,10 @@ export function KachingFeatureLedger() {
   // Replayed examples are someone else's mainnet transfers: never count them as takings.
   const receipts = useStore($receipts).filter((r) => !r.network.includes('replay'))
   const settings = useStore($settings)
-  const [now, setNow] = useState<Record<string, number>>({})
+  // "Now" values are in the currency that was set when they were fetched; a currency change clears them
+  // (otherwise a total fetched in won was shown with a dollar sign).
+  const [nowAll, setNow] = useState<{ fiat: string; v: Record<string, number> }>({ fiat: settings.fiat, v: {} })
+  const now = nowAll.fiat === settings.fiat ? nowAll.v : {}
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
@@ -32,8 +35,9 @@ export function KachingFeatureLedger() {
     setErr(null)
     try {
       const out: Record<string, number> = {}
-      for (const r of receipts) out[r.signature + r.mint] = (await evaluate(r, settings.fiat)).sellFiat
-      setNow(out)
+      const fiat = settings.fiat
+      for (const r of receipts) out[r.signature + r.mint] = (await evaluate(r, fiat)).sellFiat
+      setNow({ fiat, v: out })
     } catch (e) {
       setErr(formatError(e))
     } finally {
