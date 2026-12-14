@@ -34,9 +34,11 @@ Tokens can also be worth less than they look. Across 40 new and trending Solana 
 keeps a median 97.6 %, and a quarter of pools lose more than 10 %. Ka-Ching says the number you'd actually get.
 
 Fakes do get sent. In a sample of recent mainnet transactions (3 to 10 Dec 2026) we found 19 in which an account
-received a lookalike. In 11 the receiver was the fake token's own pool (a sale); in the other 8 it was an ordinary
-account (3 fake WIF, 2 fake SOL, 1 fake SKR, 1 fake RAY, 1 fake BONK). Four of those 8 ship inside the app as
-replayable examples, next to two real payments.
+received a lookalike. In 12 the receiver was on the pool side, an address off the ed25519 curve such as a pool vault
+or an AMM authority, so the token was being sold. In the other 7 it was an ordinary keypair wallet (2 fake WIF,
+2 fake SOL, 1 fake SKR, 1 fake RAY, 1 fake BONK). The app ships six recorded transfers as replayable examples:
+fake SOL, SKR and BONK received by ordinary wallets, a fake WIF sold into its pool, real USDC sent to a wallet and
+real SKR sent into the SKR program.
 
 Solana Pay already checks that a payment made through its own QR used the requested mint and amount, and wallets flag
 unverified tokens to the person holding them. What is left is the seller's side at the till: transfers sent straight
@@ -45,7 +47,8 @@ hear in their own currency without picking up the phone. Ka-Ching covers that pa
 in one tap.
 
 Scripts and raw results: [`research/`](research/) (`python3 research/01_lookalike_liquidation.py`,
-`python3 research/02_mainnet_examples.py`; keyless public endpoints, results in `result_01.json` / `result_02.json`).
+`python3 research/02_mainnet_examples.py`, `python3 research/03_receiver_kind.py`; keyless public endpoints, results
+in `result_01.json` / `result_02.json` / `result_03.json`).
 
 ## What it does
 
@@ -57,7 +60,7 @@ Scripts and raw results: [`research/`](research/) (`python3 research/01_lookalik
 | Seller taps **Send it back** (wrong token, wrong amount) | System transfer (SOL) or `transferChecked` (SPL Token / Token-2022), signed through MWA |
 | Takings: what the counter's receipts are worth now (replays excluded) | Re-prices every receipt with Coingecko |
 | Watch any address, read-only | Same pipeline, no wallet, nothing moves |
-| Six real mainnet payments to replay | Recorded mainnet transfers (real USDC and SKR, fake SOL / SKR / WIF / BONK) judged live |
+| Six real mainnet transfers to replay | Recorded mainnet transfers (real USDC and SKR, fake SOL / SKR / WIF / BONK) judged live |
 
 ### Verdicts
 
@@ -96,8 +99,8 @@ worthless; a fake WIF listed under another Coingecko coin passing as real).
 - **Onchain data**: receipts are read from RPC balance tables, so SOL, SPL and Token-2022 transfers are all seen.
 - **Seeker**: shows the owner's `.skr` name and a "Seeker verified" badge when the wallet holds the Seeker Genesis
   Token (`@solana-mobile/skr-domain`, `@solana-mobile/skr-genesis-token`).
-- **SKR**: a real SKR payment is valued like any listed coin and a fake SKR gets the red verdict (both are replay
-  examples). On a mainnet counter the QR can also ask for SKR.
+- **SKR**: a real SKR transfer is valued like any listed coin and a fake SKR gets the red verdict (both are replay
+  examples). On a mainnet counter (set a mainnet RPC URL under Settings → Cluster first) the QR can also ask for SKR.
 - Scaffolded with `npx solana-mobile@latest create` (template `expo-kit-wallet`).
 
 ## Run it

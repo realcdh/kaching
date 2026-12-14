@@ -1,0 +1,188 @@
+{
+ "run_at_utc": "2026-12-14T08:16:27Z",
+ "summary": {
+  "lookalike_receipts": 19,
+  "pool_side": 12,
+  "wallet": 7,
+  "wallet_by_symbol": {
+   "WIF": 2,
+   "BONK": 1,
+   "SKR": 1,
+   "SOL": 2,
+   "RAY": 1
+  }
+ },
+ "receipts": [
+  {
+   "symbol": "WIF",
+   "signature": "9AHLWqe9i2UQiZpGH43oneggswk16cFefs4nDqJM8B3nWorw1ipkEXvazao7XG6daLgriTXfLy5bmVY3vcFB7on",
+   "receiver": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+   "amount_ui": 63328.098464,
+   "on_curve": false,
+   "owner_now": "11111111111111111111111111111111",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "WIF",
+   "signature": "3pZtzVt3DXhFQV3RxGrMihfnezKMx2WCEBqpVnrPJuq5jnR9zawoFTfZuRA3LwCktU3qCpamUCQV3ASEU9LENpgd",
+   "receiver": "4mpFvYPuaWPQVCqBH9CySRWd5FjzZg5rX9ssz4h8reUv",
+   "amount_ui": 7398626.305238,
+   "on_curve": true,
+   "owner_now": null,
+   "kind": "wallet"
+  },
+  {
+   "symbol": "WIF",
+   "signature": "ELU8QXQd5bc7AeTGAQSDDVhPpRzrCFp7RRj6ByzXY9FfGiwtQbKpuHQZ9axQkkQ2B4uAw3tRmdhpT3yLLeaLz3n",
+   "receiver": "8pqz5MoRVgXzrbXT9Qk5zwYavfhns7ZHKWGtQKgBg1gA",
+   "amount_ui": 1856.695134,
+   "on_curve": true,
+   "owner_now": "11111111111111111111111111111111",
+   "kind": "wallet"
+  },
+  {
+   "symbol": "BONK",
+   "signature": "4fFVAabKtr1hsZPCQqB158SmCz6r4CGTANHhxajay8uwMVTQD295zDGMhMi3QGYu2fJe3ezC8cS6Skr6avtZa7G4",
+   "receiver": "EvLbXt7iNxeQwSMiP5zrbhNCsuXECzsYuFHiuQywenzW",
+   "amount_ui": 790123003.354872,
+   "on_curve": true,
+   "owner_now": null,
+   "kind": "wallet"
+  },
+  {
+   "symbol": "WIF",
+   "signature": "7i6XPfN8fQMY9tcEwcRN2be7VMcys51CHq7e3AaL8LdtFH2YoXd2AHBjwQBsNaAYF4xjXwPR6ZvznBue1jShh4p",
+   "receiver": "JTsSu7MiYCFAoMGNL9zwR2UzLCCJKNA6KpQJFQzppEx",
+   "amount_ui": 357106.41574,
+   "on_curve": false,
+   "owner_now": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "WIF",
+   "signature": "4ExTRnBL43EAM6ASwKDdoN5tZGyPUCu52Fs3p8TQcAtCaDhM6bgzApqHS5yHExBkeKVdLt7EZu5w8XvJA8r63ScS",
+   "receiver": "JTsSu7MiYCFAoMGNL9zwR2UzLCCJKNA6KpQJFQzppEx",
+   "amount_ui": 31145.460699,
+   "on_curve": false,
+   "owner_now": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "WIF",
+   "signature": "5G4ySTmJdJE2YNnvSbRshJCWqUcZAn7c61jPftusTkWKSxR7XoF94njma5juYfdgtrjdVeLCs2Ft1Mzvi1LsqApZ",
+   "receiver": "JTsSu7MiYCFAoMGNL9zwR2UzLCCJKNA6KpQJFQzppEx",
+   "amount_ui": 3066.152649,
+   "on_curve": false,
+   "owner_now": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "SKR",
+   "signature": "4vPnzaxx8rXHTwy2BrfvPBTCN9zh8xPb268NjQ1L4CEXkfrLQL9kWJhJny75ufbMBbDJsGB72XAV9EHHcCKfdWQy",
+   "receiver": "447NdMGe6UnPpfE12NFpa7tUyxUhaX8FWA2eQnoquxdt",
+   "amount_ui": 389.226101,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "SKR",
+   "signature": "5d29CQzHnc827ctojqc6kYKPcMwUqUfRuqWBsL5QtoKnv6RDPyfUjV2RhyweWNgYoRPBWTmfsYbMWNCSMETjAJN",
+   "receiver": "FCQaymDTLtNQzjTuoDgWsSKPP99jCAnxZj9UpCcSkcZ8",
+   "amount_ui": 389.18797,
+   "on_curve": true,
+   "owner_now": "11111111111111111111111111111111",
+   "kind": "wallet"
+  },
+  {
+   "symbol": "SKR",
+   "signature": "4kAwUJ86KZ5ZHDpcrsnBkYNSzhmk4VxgyfXzhL1DtgfLUb23myC5oiwam89ZyRLaHeKyG5XLSUeeNrG1qfJJeBMY",
+   "receiver": "447NdMGe6UnPpfE12NFpa7tUyxUhaX8FWA2eQnoquxdt",
+   "amount_ui": 319.677848,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "SOL",
+   "signature": "3KScRhh4G6Cg1V1AuowQcheTH7csfU7NBUZvkjvqZjQQnSv6wLgYiBrLRgdinBNBzP9HPukzJkMax9WbsVWLe9g1",
+   "receiver": "7DYVdkbhQ5ZgeJNhVBBDnvhbfoJeGrF46EGeDaohT6Hu",
+   "amount_ui": 302.373023,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "SOL",
+   "signature": "2iLQT4etATXCJpLrUW5eDWQoWhs1k6WvEVywSYma5rtMfd9gPPS1L4caRGA6PhPeykFonK4KpbNnRf1Rm5NXuD6M",
+   "receiver": "8RvqEo9pqTmzhPbaEcnENY9WXJdRqHFWQVFqKA7QCCs5",
+   "amount_ui": 302.343389,
+   "on_curve": true,
+   "owner_now": "11111111111111111111111111111111",
+   "kind": "wallet"
+  },
+  {
+   "symbol": "SOL",
+   "signature": "3t4B6ChCTsSCvJChLjW6gNKYia6q9ziGAWYSeZL2RzKi3WjukEbR76wha3LhdNA7QaBFiM7RX6EX9MAdhibZPFPW",
+   "receiver": "7DYVdkbhQ5ZgeJNhVBBDnvhbfoJeGrF46EGeDaohT6Hu",
+   "amount_ui": 0.002055,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "SOL",
+   "signature": "41XyELWDeGWsWkawGd9SDHdnuBkFVHahJgTwAMVa2BzL2WCfT7vk3MRqhwPjTN2vPT3zKRrYPXRKzhZSPuh8ShYJ",
+   "receiver": "Eocz7H8FZVBHiwG9EXzZqgn6Nia3msn1Rs3ugyADF1zi",
+   "amount_ui": 220.407467,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "SOL",
+   "signature": "4Bb85dtbdg6mVcoUFzoexb4RVhKRfuBCuA5peDzTyCAyGwwkFPjSP7zJQ8HiL3x1g76y5aNTwCwNTFewY9zmH23D",
+   "receiver": "8RvqEo9pqTmzhPbaEcnENY9WXJdRqHFWQVFqKA7QCCs5",
+   "amount_ui": 220.385866,
+   "on_curve": true,
+   "owner_now": "11111111111111111111111111111111",
+   "kind": "wallet"
+  },
+  {
+   "symbol": "SOL",
+   "signature": "29dvhptCngHkPMG3Zxeu8XuC7ZokJWD9pJKKVt5d9PgSPNt72KjrU96PmSv1qEyNQiMaiR3LrBFWH2eSpYBYSqJP",
+   "receiver": "Eocz7H8FZVBHiwG9EXzZqgn6Nia3msn1Rs3ugyADF1zi",
+   "amount_ui": 0.061141,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "RAY",
+   "signature": "4LJP3LchjHcRgNQjkYos5LhnqECq2SNjmhBbvk6tFkCjBvpyDnLhMMqs2Pm6PFoQQCheBrNRSzERYxhH6WhMXH1N",
+   "receiver": "EXxDoqE28AHRrSa4ZrGqzeHJuLz96FaJUMLYKtZo1KZt",
+   "amount_ui": 3.082074,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  },
+  {
+   "symbol": "RAY",
+   "signature": "2ZTLnqpwKWKi5RmNEEBfTgq5ucjY657ia4GcPYNQ871b66tBhumcxpVCC7rt3xMnAozXztk5J5VxnQNGt9KK7tER",
+   "receiver": "FCQaymDTLtNQzjTuoDgWsSKPP99jCAnxZj9UpCcSkcZ8",
+   "amount_ui": 3.081771,
+   "on_curve": true,
+   "owner_now": "11111111111111111111111111111111",
+   "kind": "wallet"
+  },
+  {
+   "symbol": "RAY",
+   "signature": "2JLVqutBExX1y5XVRJeScT5A8A3XEGuwz65wnwmKK5nsxj547tVEs7o9Ahz5ycL4PtYfg8MAh8cXrQ14gfXxBHJv",
+   "receiver": "EXxDoqE28AHRrSa4ZrGqzeHJuLz96FaJUMLYKtZo1KZt",
+   "amount_ui": 2.531359,
+   "on_curve": false,
+   "owner_now": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "kind": "pool-side"
+  }
+ ]
+}
